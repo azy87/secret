@@ -10,6 +10,7 @@ canvas{display:block;width:100%;height:100%}
 #h{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));text-align:center;color:#6b5560;font:11px monospace;pointer-events:none}
 </style></head><body>
 <canvas id="c"></canvas><div class="v"></div><div id="h">tap m to kung gusto mo replay</div>
+<audio id="bgm" src="./song1.mp3" loop preload="metadata"></audio>
 <script>
 // name, top, message, color palette of flower
 const NAME = decodeURIComponent(location.hash.slice(1)) || "my sweet baby";
@@ -184,6 +185,20 @@ let last=0;
 function loop(now){requestAnimationFrame(loop);if(now-last<33)return;last=now;
   const t=(performance.now()-T0)/1000;frame(t);paint(t)}
 addEventListener('resize',init);addEventListener('hashchange',()=>location.reload());
+
+const bgm= document.getElementById('bgm');
+if (bgm) bgm.volume = 0.5;
+
+function playSong(){
+  if (!bgm) return;
+  bgm.play().catch(() => {});
+}
+
+document.addEventListener('pointerdown', () => {
+  frozen = null;
+  T0 = performance.now();
+  playSong();
+}); 
 document.addEventListener('pointerdown',()=>{frozen=null;T0=performance.now()});
 init();requestAnimationFrame(loop);
 </script></body></html>
