@@ -160,7 +160,15 @@ function frame(t){
   if(t<T_DISS)sceneToCells(t,(i,ch,r,gg,b)=>{g.ch[i]=ch;g.rgb[3*i]=r;g.rgb[3*i+1]=gg;g.rgb[3*i+2]=b});
   else{
     if(!frozen){frozen=[];const R=rng(3);
-      sceneToCells(T_DISS,(i,ch,r,gg,b)=>{const rr=Math.floor(i/COLS);frozen.push({r:rr,c:i%COLS,ch,col:[r,gg,b],dl:2*rr/ROWS+.9*R(),vy:(1.5+3.5*R())*ROWS/44,vx:(-1+5*R())*COLS/100,life:1.2+1.4*R(),ph:R()*6.28})});
+      sceneToCells(T_DISS,(i,ch,r,gg,b)=>{
+        const rr=Math.floor(i/COLS);
+        const col=[
+          Math.min(255, 115 + r * 0.25),
+          Math.min(255, 185 + gg * 0.25),
+          Math.min(255, 255 + b * 0.15)
+          ];
+        frozen.push({r:rr,c:i%COLS,ch,col:[r,gg,b],dl:2*rr/ROWS+.9*R(),vy:(1.5+3.5*R())*ROWS/44,vx:(-1+5*R())*COLS/100,life:1.2+1.4*R(),ph:R()*6.28})
+      });
       g.ch.fill('')}
     for(const p of frozen){const a=t-T_DISS-p.dl;
       if(a<=0)put(p.r,p.c,p.ch,...p.col);
