@@ -186,19 +186,27 @@ function loop(now){requestAnimationFrame(loop);if(now-last<33)return;last=now;
   const t=(performance.now()-T0)/1000;frame(t);paint(t)}
 addEventListener('resize',init);addEventListener('hashchange',()=>location.reload());
 
-const bgm= document.getElementById('bgm');
-if (bgm) bgm.volume = 0.5;
-
+const bgm = document.getElementById('bgm');
+if (bgm) {
+  bgm.volume = 0.5;
+  bgm.addEventListener('error', () => {
+    console.error('Audio element error code:', bgm.error ? bgm.error.code: 'unknown');
+  });
+}
+  
 function playSong(){
   if (!bgm) return;
-  bgm.play().catch(() => {});
+  bgm.play().catch(err => {
+    console.error('bgm.play() rejected:', err);
+  });
 }
 
 document.addEventListener('pointerdown', () => {
   frozen = null;
   T0 = performance.now();
   playSong();
-}); 
-document.addEventListener('pointerdown',()=>{frozen=null;T0=performance.now()});
-init();requestAnimationFrame(loop);
+});
+  
+init();
+requestAnimationFrame(loop);
 </script></body></html>
