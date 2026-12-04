@@ -156,7 +156,7 @@ function frame(t){
     rain.forEach((q,c)=>{if(!q.on)return;const head=(t*q.sp+q.off)%(ROWS+30);
       for(let k=0;k<q.len;k++){const r=Math.floor(head)-k;if(r<0||r>=ROWS)continue;const b=(1-k/q.len)*a;
         k?put(r,c,ch[(q.ci+r+Math.floor(t*6))%9],10+40*b,40+190*b,20+50*b):put(r,c,ch[(q.ci+Math.floor(t*6))%9],215*a,255*a,215*a)}})}
-  if(t>2)dust.forEach(d=>{const b=.5+.5*Math.sin(t+d.ph);put(Math.floor(((d.y-d.sp*t)%ROWS+ROWS)%ROWS),Math.floor((d.x+3*Math.sin(t*.4+d.ph)+COLS)%COLS),'.',150*b,55*b,95*b)});
+  if(t>2)dust.forEach(d=>{const b=.5+.5*Math.sin(t+d.ph);put(Math.floor(((d.y-d.sp*t)%ROWS+ROWS)%ROWS),Math.floor((d.x+3*Math.sin(t*.4+d.ph)+COLS)%COLS),'.',55*b,87*b,150*b)});
   if(t<T_DISS)sceneToCells(t,(i,ch,r,gg,b)=>{g.ch[i]=ch;g.rgb[3*i]=r;g.rgb[3*i+1]=gg;g.rgb[3*i+2]=b});
   else{
     if(!frozen){frozen=[];const R=rng(3);
